@@ -26,8 +26,8 @@ body {
 
 /* Locked viewport height ONLY for Home page */
 body.no-scroll {
-    overflow-y: hidden !important;
-    height: 100vh;
+    overflow-y: auto;
+    height: auto;
 }
 
 .site-header {
@@ -48,6 +48,7 @@ body.no-scroll {
 .brand-slot {
     display: flex;
     align-items: center;
+    align-self: center;
 }
 
 .brand-title {
@@ -62,6 +63,7 @@ body.no-scroll {
     background: #111317;
     border-radius: 999px;
     padding: 8px;
+    transform: translateY(3px);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -91,6 +93,39 @@ body.no-scroll {
 
 .right-slot {
     min-height: 46px;
+}
+
+.github-link {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    align-self: center;
+}
+
+.github-link:hover {
+    color: var(--accent);
+}
+
+.github-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.external-link-icon {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
 }
 
 .page-wrap {
@@ -964,14 +999,292 @@ model-viewer {
 }
 
 @media (max-width: 760px) {
+    .page-wrap {
+        padding: 0 14px;
+        margin-top: 20px;
+    }
+
+    body.no-scroll {
+        height: 100vh;
+        overflow-y: hidden;
+    }
+
+    #page-home {
+        min-height: auto;
+    }
+
+    .hero-model {
+        margin-top: 0;
+    }
+
+    .model-section {
+        min-height: 360px;
+    }
+
+    #stadiumViewer {
+        height: 360px;
+    }
+
+    #page-predictor {
+        overflow-x: hidden;
+    }
+
+    .match-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 6px;
+    }
+
+    .team-card {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+        width: 100%;
+        min-height: 250px;
+        padding: 4px;
+        overflow: visible;
+    }
+
+    .team-card:has(.custom-select.open) {
+        z-index: 20;
+    }
+
+    .team-logo-wrap {
+        min-height: 150px;
+    }
+
+    .team-logo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .match-cards .team-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .match-cards .team-controls select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 7px 4px;
+        font-size: 7px;
+        line-height: 1;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    .match-cards .custom-select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .match-cards .select-trigger {
+        min-width: 0;
+        width: 100%;
+        padding: 6px 5px;
+        font-size: 10px;
+        line-height: 1;
+    }
+
+    .match-cards .select-trigger .trigger-content {
+        min-width: 0;
+        gap: 4px;
+    }
+
+    .match-cards .select-trigger img,
+    .match-cards .option-item img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .match-cards .select-dropdown {
+        box-sizing: border-box;
+        width: 100%;
+        max-height: min(210px, 45vh);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        top: calc(100% + 2px);
+        bottom: auto;
+    }
+
+    .match-cards .option-item {
+        min-width: 0;
+        padding: 2px 4px;
+        gap: 3px;
+        font-size: 11px;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .match-cards .option-item span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .match-cards .team-controls #year1,
+    .match-cards .team-controls #year2 {
+        font-size: 16px;
+        text-align: center;
+        text-align-last: center;
+    }
+
+    .compare-cards::before {
+        display: none;
+    }
+
+    .compare-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row;
+        justify-items: stretch;
+        align-items: stretch;
+        gap: 8px;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .compare-card {
+        min-height: 250px;
+        padding: 8px;
+    }
+
+    .compare-card-head {
+        min-height: 165px;
+    }
+
+    .compare-player-img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .compare-player-name {
+        font-size: 17px;
+        line-height: 1.15;
+    }
+
+    .compare-section-wrap {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 4px;
+    }
+
+    .compare-section-title {
+        grid-column: 1 / -1;
+        font-size: 22px;
+    }
+
+    .compare-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 4px;
+        width: 100% !important;
+    }
+
+    .compare-grid .compare-label-col,
+    .compare-grid .compare-value-col {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .compare-label-col {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .compare-value-col:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .compare-value-col:nth-child(3) {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .compare-row {
+        height: 44px;
+        min-height: 44px;
+        padding: 0 3px;
+        font-size: 10px;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .compare-value {
+        font-size: 11px;
+    }
+
+    .compare-team-cell {
+        gap: 3px;
+        flex-direction: column;
+        line-height: 1.05;
+        max-width: 100%;
+    }
+
+    .compare-team-cell span {
+        display: block;
+        max-width: 100%;
+        font-size: 9px;
+        line-height: 1.05;
+    }
+
+    .compare-team-cell img {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+    }
+
     .header-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
         justify-items: start;
+        row-gap: 20px;
+    }
+
+    .github-link {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        font-size: 14px;
+    }
+
+    .github-icon {
+        width: 20px;
+        height: 20px;
     }
 
     .main-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
         width: 100%;
-        overflow-x: auto;
+        transform: none;
+        overflow: hidden;
+        justify-content: space-between;
+        gap: 0;
+        padding: 6px;
+    }
+
+    .nav-item {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 10px 4px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
     }
 
     .brand-title {

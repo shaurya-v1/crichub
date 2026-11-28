@@ -12,6 +12,19 @@ const ROUTES = {
 // ---------------- NAV + PAGE ROUTING ----------------
 const pages = document.querySelectorAll(".page");
 const navItems = document.querySelectorAll(".nav-item");
+const stadiumViewer = document.getElementById("stadiumViewer");
+
+function updateStadiumCamera() {
+    if (!stadiumViewer) return;
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    stadiumViewer.setAttribute(
+        "camera-orbit",
+        isMobile ? "0deg 60deg 95m" : "0deg 60deg 80m",
+    );
+}
+
+updateStadiumCamera();
+window.addEventListener("resize", updateStadiumCamera);
 
 function normalizePath(pathname) {
     if (!pathname) return "/";
@@ -39,7 +52,6 @@ function showPageByPath(pathname) {
     pages.forEach((p) => p.classList.toggle("active", p.id === pageId));
     setActiveNav(normalized === "/home" ? "/" : normalized);
 
-    // Locks body height ONLY when viewing Home tab
     document.body.classList.toggle("no-scroll", pageId === "page-home");
 
     if (pageId === "page-predictor") {
@@ -805,15 +817,18 @@ const compareProfiles = new Map(); // Stores player metadata by playerId
 const COMPARE_STORAGE_KEY = "comparePlayerItems";
 const COMPARE_MAX = 4;
 
+function comparePlayerLimit() {
+    return isMobileLayout() ? 2 : COMPARE_MAX;
+}
+
 function syncAddPlayerVisibility() {
     if (!addComparePlayerBtn) return;
+    const limit = comparePlayerLimit();
     addComparePlayerBtn.classList.toggle(
         "hidden",
-        compareItems.length >= COMPARE_MAX,
+        compareItems.length >= limit,
     );
-    if (compareItems.length >= COMPARE_MAX) {
-        closeCompareSearch();
-    }
+    if (compareItems.length >= limit) closeCompareSearch();
 }
 
 function getStoredCompareItems() {
@@ -864,7 +879,7 @@ function upsertPlayerAtSlot(playerId, slotIndex = null) {
         items.push(newItem);
     }
 
-    setStoredCompareItems(items.slice(0, COMPARE_MAX));
+    setStoredCompareItems(items.slice(0, comparePlayerLimit()));
 }
 
 function chooseSeason(career) {
@@ -916,10 +931,17 @@ function closeCompareSearch() {
     compareTargetSlot = null;
 }
 
+function isMobileLayout() {
+    return window.matchMedia("(max-width: 760px)").matches;
+}
+
 function renderCompareCards() {
     compareCards.innerHTML = "";
-    const visible = compareItems.slice(0, COMPARE_MAX);
-    const slotCount = Math.min(COMPARE_MAX, Math.max(2, visible.length));
+    const visibleLimit = isMobileLayout() ? 2 : COMPARE_MAX;
+    const visible = compareItems
+        .filter((item) => item && Number.isFinite(Number(item.playerId)))
+        .slice(0, visibleLimit);
+    const slotCount = Math.min(visibleLimit, Math.max(2, visible.length));
     compareCards.style.setProperty("--compare-card-cols", String(slotCount));
 
     for (let i = 0; i < slotCount; i += 1) {
@@ -1092,7 +1114,10 @@ function renderCompareSection(title, metrics, selectedRows) {
 }
 
 function renderCompareStats() {
+    const visibleLimit = isMobileLayout() ? 2 : COMPARE_MAX;
     const selectedRows = compareItems
+        .filter((item) => item && Number.isFinite(Number(item.playerId)))
+        .slice(0, visibleLimit)
         .map((item) => {
             const p = compareProfiles.get(item.playerId);
             if (!p) return null;
@@ -1184,7 +1209,10 @@ function renderCompareSearchResults(results) {
 function selectCompareSearchButton(btn) {
     const pid = Number(btn.getAttribute("data-compare-add"));
     if (!Number.isFinite(pid)) return;
-    if (compareItems.length >= COMPARE_MAX && compareTargetSlot == null) {
+    if (
+        compareItems.length >= comparePlayerLimit() &&
+        compareTargetSlot == null
+    ) {
         closeCompareSearch();
         return;
     }
@@ -1204,7 +1232,7 @@ function initComparePage() {
     renderComparePage();
 
     addComparePlayerBtn?.addEventListener("click", () => {
-        if (compareItems.length >= COMPARE_MAX) return;
+        if (compareItems.length >= comparePlayerLimit()) return;
         openCompareSearch(null);
     });
 
