@@ -65,7 +65,7 @@ def get_feature_vector(t1_id, season1, t2_id, season2, matches_data):
     diff_vector = np.append(diff_vector, h2h_ratio)
     diff_vector = np.append(diff_vector, v_adv_1 - v_adv_2)
     diff_vector = np.append(diff_vector, form_t1 - form_t2)
-    diff_vector = np.append(diff_vector, 0.5)
+    # diff_vector = np.append(diff_vector, 0.5)
 
     return diff_vector
 
