@@ -4,6 +4,8 @@ CricHub is an interactive IPL website for exploring player careers, comparing pl
 
 ## Live Website
 
+https://crichub-ipl.onrender.com
+
 - **[CricHub Home](https://crichub-ipl.onrender.com/)** — Explore the website and interactive stadium
 - **[Players](https://crichub-ipl.onrender.com/players)** — Search IPL players and view detailed profiles
 - **[Compare](https://crichub-ipl.onrender.com/compare)** — Compare player statistics side by side
@@ -65,9 +67,6 @@ The website will be available at:
 http://127.0.0.1:5000
 ```
 
-## Links
-
-Live website: https://crichub-ipl.onrender.com
 
 ## Website Routes
 
