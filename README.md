@@ -21,32 +21,6 @@ CricHub is an interactive IPL website for exploring player careers, comparing pl
 - **Responsive Design:** Optimized layouts for desktop and mobile screens.
 - **Flask Web Application:** Serves the website and prediction API from a lightweight Python backend.
 
-## Project Structure
-
-```text
-ipl/
-├── data/
-│   ├── teams_data.csv                  # Team names, colors, IDs, and logos
-│   ├── team_years.csv                  # Active seasons for each team
-│   ├── yearwise_squads.csv             # Season-by-season player squads
-│   ├── players-data-classified.csv     # Player profiles and classifications
-│   ├── player_season_stats.csv         # Player statistics by season
-│   ├── batter_vs_bowling_type.csv      # Batter matchup data
-│   └── bowler_vs_batter_type.csv       # Bowler matchup data
-├── src/
-│   ├── models/                         # Trained prediction model files
-│   ├── features.py                     # Prediction feature engineering
-│   ├── train.py                        # Model training and evaluation
-│   ├── predict_fast.py                 # Standalone prediction utility
-│   └── web_api.py                      # Flask application and API routes
-├── web/
-│   ├── index.html                      # Main website markup
-│   ├── styles.css                      # Website styling and responsive rules
-│   ├── script.js                       # Routing and frontend interactions
-│   └── cricket_stadium.glb             # Embedded 3D stadium model
-├── requirements.txt
-└── README.md
-```
 
 ## Local Setup
 
@@ -90,6 +64,10 @@ The website will be available at:
 ```text
 http://127.0.0.1:5000
 ```
+
+## Links
+
+Live website: https://crichub-ipl.onrender.com
 
 ## Website Routes
 
