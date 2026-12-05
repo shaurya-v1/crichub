@@ -1,104 +1,134 @@
-# IPL Match Predictor (2008–2026)
+# CricHub — IPL Cricket Analytics
 
-An end-to-end machine learning web application and CLI tool that predicts head-to-head match outcomes across Indian Premier League (IPL) seasons (2008–2026). Users can pit any two teams from any historical or current seasons against each other (e.g., *MI 2015 vs. CSK 2018*) to simulate cross-era matchups.
+CricHub is an interactive IPL website for exploring player careers, comparing players, and simulating historical team matchups. It combines IPL data with a simple dark interface, responsive mobile layouts, and an interactive 3D cricket stadium.
 
----
+## Live Website
+
+- **[CricHub Home](https://crichub-ipl.onrender.com/)** — Explore the website and interactive stadium
+- **[Players](https://crichub-ipl.onrender.com/players)** — Search IPL players and view detailed profiles
+- **[Compare](https://crichub-ipl.onrender.com/compare)** — Compare player statistics side by side
+- **[Predictor](https://crichub-ipl.onrender.com/predictor)** — Simulate historical IPL team matchups
 
 ## Features
 
-- **Cross-Era Matchup Simulation:** Compare teams across different seasons using era-normalized performance differentials.
-- **Symmetric De-Biased Inference:** Evaluates both `(Team 1 vs. Team 2)` and `(Team 2 vs. Team 1)` orientations and averages the probabilities to eliminate positional/home-away input bias.
-- **Ensemble Modeling:** Combines **XGBoost** and **LightGBM** classifiers trained on 19 engineered team, phase, head-to-head, and momentum features.
-- **Season-Anchored Rolling Form:** Calculates recent team momentum anchored to each team's selected season end date rather than leaking future tournament results into historical simulations.
-- **Web Interface & REST API:** Lightweight Flask backend serving an interactive UI alongside JSON endpoints for teams, seasons, and predictions.
-
----
+- **Interactive Home Page:** A responsive landing page with an embedded 3D cricket stadium.
+- **Player Search:** Find players by full name or short name with fuzzy search and keyboard navigation.
+- **Player Profiles:** View player images, roles, teams, playing styles, match history, seasonal statistics, strengths, and weaknesses.
+- **Season-Aware Team History:** Displays the team associated with a player in the selected IPL season, including historical franchise naming such as Deccan Chargers and Sunrisers Hyderabad.
+- **Player Comparison:** Compare up to four players on desktop and two players on mobile across general, batting, and bowling statistics.
+- **Best-Stat Highlighting:** Automatically highlights the strongest comparable statistics while handling ties correctly.
+- **Historical Team Predictor:** Select two IPL teams and seasons to simulate cross-era matchups.
+- **Responsive Design:** Optimized layouts for desktop and mobile screens.
+- **Flask Web Application:** Serves the website and prediction API from a lightweight Python backend.
 
 ## Project Structure
 
 ```text
 ipl/
 ├── data/
-│   ├── matches_clean.csv          # Cleaned IPL match metadata (2008–2026)
-│   └── deliveries_clean.csv       # Ball-by-ball delivery records
+│   ├── teams_data.csv                  # Team names, colors, IDs, and logos
+│   ├── team_years.csv                  # Active seasons for each team
+│   ├── yearwise_squads.csv             # Season-by-season player squads
+│   ├── players-data-classified.csv     # Player profiles and classifications
+│   ├── player_season_stats.csv         # Player statistics by season
+│   ├── batter_vs_bowling_type.csv      # Batter matchup data
+│   └── bowler_vs_batter_type.csv       # Bowler matchup data
 ├── src/
-│   ├── models/
-│   │   ├── xgb_match_predictor.joblib
-│   │   ├── lgb_match_predictor.joblib
-│   │   └── model_meta.joblib
-│   ├── templates/
-│   │   ├── index.html
-│   │   └── match_predictor.html
-│   ├── static/
-│   ├── features.py                # Feature engineering (16 season stats + 3 context features)
-│   ├── train.py                   # Model training, evaluation & artifact serialization
-│   ├── predict_fast.py            # Fast CLI / standalone inference script
-│   └── web_api.py                 # Flask web application & REST API
+│   ├── models/                         # Trained prediction model files
+│   ├── features.py                     # Prediction feature engineering
+│   ├── train.py                        # Model training and evaluation
+│   ├── predict_fast.py                 # Standalone prediction utility
+│   └── web_api.py                      # Flask application and API routes
+├── web/
+│   ├── index.html                      # Main website markup
+│   ├── styles.css                      # Website styling and responsive rules
+│   ├── script.js                       # Routing and frontend interactions
+│   └── cricket_stadium.glb             # Embedded 3D stadium model
 ├── requirements.txt
 └── README.md
 ```
 
----
-
-## Feature Engineering (19-Feature Vector)
-
-For any matchup between `Team 1 (Season S1)` and `Team 2 (Season S2)`, the model constructs a **19-feature vector**:
-
-1. **16 Season Differential Features ($\text{Stats}_{T1, S1} - \text{Stats}_{T2, S2}$):**
-   - Batting, bowling, and boundary metrics
-   - Era-normalized phase performance (Powerplay, Middle Overs, Death Overs)
-   - Win rate, run rate, and wicket-taking efficiency
-2. **Head-to-Head Ratio (`h2h_ratio`):** Historical win ratio between the two franchises.
-3. **Venue Advantage Differential (`venue_advantage_diff`):** Neutralized (`0.0`) for neutral-ground / cross-era matchups when no venue is specified.
-4. **Rolling Form Differential (`rolling_form_diff`):** Difference in recent match form anchored to the conclusion of each team's respective selected season (`S1` and `S2`).
-
----
-
-## Setup & Local Installation
+## Local Setup
 
 ### 1. Clone the Repository
+
 ```bash
-git clone <your-repo-url>
-cd ipl
+git clone https://github.com/shaurya-v1/crichub.git
+cd crichub
 ```
 
-### 2. Create a Virtual Environment & Install Dependencies
+### 2. Create a Virtual Environment
+
 ```bash
 python -m venv venv
-source venv/bin/activate        # On Windows: venv\Scripts\activate
+```
+
+Activate it with:
+
+```bash
+# Windows
+venv\Scripts\activate
+
+# macOS/Linux
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the Web Application
+### 4. Run the Website
+
 ```bash
 python src/web_api.py
 ```
-The app will start on `http://localhost:5000`.
 
-### 4. Retrain Models (Optional)
-If you update the underlying match or delivery datasets in `data/`:
-```bash
-python src/train.py
+The website will be available at:
+
+```text
+http://127.0.0.1:5000
 ```
-This regenerates the `.joblib` model artifacts inside `src/models/`.
 
----
+## Website Routes
 
-## API Reference
+| Page | Local Route | Live Link |
+|---|---|---|
+| Home | `/` | [Open Home](https://crichub-ipl.onrender.com/) |
+| Players | `/players` | [Open Players](https://crichub-ipl.onrender.com/players) |
+| Compare | `/compare` | [Open Compare](https://crichub-ipl.onrender.com/compare) |
+| Predictor | `/predictor` | [Open Predictor](https://crichub-ipl.onrender.com/predictor) |
+
+## Prediction System
+
+The Predictor page supports matchups between teams from different IPL seasons. It uses engineered team performance data, historical results, head-to-head information, and rolling form to estimate the likely winner.
+
+The predictor supports historical franchise aliases, including:
+
+- Deccan Chargers mapped to the Sunrisers Hyderabad model identity
+- Rising Pune Supergiants mapped to their prediction model identity
+
+## API Endpoints
 
 ### `GET /health`
-Returns service status, loaded model flags, and dataset row count.
+
+Returns service status and model loading information.
 
 ### `GET /api/teams`
-Returns a sorted list of all available IPL teams.
 
-### `GET /api/seasons`
-Returns a sorted list of available IPL seasons.
+Returns the available IPL teams used by the Predictor.
+
+### `GET /api/years`
+
+Returns the active seasons for a selected team.
 
 ### `POST /api/predict`
-Predicts win probabilities for a given cross-season matchup.
 
-**Request Body:**
+Predicts the result of a selected team-versus-team matchup.
+
+Example request:
+
 ```json
 {
   "team1": "Mumbai Indians",
@@ -108,25 +138,21 @@ Predicts win probabilities for a given cross-season matchup.
 }
 ```
 
-**Response:**
-```json
-{
-  "team1": "Mumbai Indians",
-  "team2": "Chennai Super Kings",
-  "season1": 2020,
-  "season2": 2018,
-  "team1_win_probability": 0.5412,
-  "team2_win_probability": 0.4588,
-  "raw_forward_prob": 0.5530,
-  "raw_reverse_prob": 0.4706,
-  "model_version": "v1.0"
-}
-```
+## Deployment
 
----
+CricHub is deployed on Render.
 
-## Deployment (Render)
+Typical Render configuration:
 
-The application is configured for cloud deployment (e.g., Render):
 - **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn --chdir src web_api:app` (or `python src/web_api.py` using the `PORT` environment variable)
+- **Start Command:** `gunicorn --chdir src web_api:app`
+
+The live project is available at:
+
+**[https://crichub-ipl.onrender.com](https://crichub-ipl.onrender.com)**
+
+## Repository
+
+Source code and development history are available on GitHub:
+
+**[github.com/shaurya-v1/crichub](https://github.com/shaurya-v1/crichub)**
